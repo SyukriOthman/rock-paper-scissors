@@ -10,4 +10,14 @@ function getComputerChoice(){
     }
 }
 
+
+
+
+
+function getHumanChoice(){
+    const choice = prompt("Enter rock, paper or scissors: ");
+    return choice;
+}
+
+console.log(getHumanChoice());
 console.log(getComputerChoice());
