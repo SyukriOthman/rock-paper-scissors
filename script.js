@@ -15,38 +15,61 @@ function getHumanChoice() {
   return choice ? choice.trim() : "";
 }
 
-let humanScore = 0;
-let computerScore = 0;
-
 function capitalize(word) {
   if (!word) return "";
   return word.charAt(0).toUpperCase() + word.slice(1);
 }
 
-function playRound(humanChoice, computerChoice) {
-  const human = humanChoice.toLowerCase();
-  const computer = computerChoice.toLowerCase();
+function playGame() {
+  let humanScore = 0;
+  let computerScore = 0;
 
-  if (human === computer) {
-    console.log(`Tie! Both chose ${human}.`);
-    return;
+  function playRound(humanChoice, computerChoice) {
+    const human = humanChoice.toLowerCase();
+    const computer = computerChoice.toLowerCase();
+
+    if (!human) {
+      console.log(`Skipped round (empty/cancelled input). Score — You: ${humanScore}, Computer: ${computerScore}`);
+      return;
+    }
+
+    if (human === computer) {
+      console.log(`Tie! Both chose ${human}. Score — You: ${humanScore}, Computer: ${computerScore}`);
+      return;
+    }
+
+    const humanWins =
+      (human === "rock" && computer === "scissors") ||
+      (human === "paper" && computer === "rock") ||
+      (human === "scissors" && computer === "paper");
+
+    if (humanWins) {
+      humanScore += 1;
+      console.log(
+        `You win! ${capitalize(human)} beats ${capitalize(computer)}. Score — You: ${humanScore}, Computer: ${computerScore}`
+      );
+    } else {
+      computerScore += 1;
+      console.log(
+        `You lose! ${capitalize(computer)} beats ${capitalize(human)}. Score — You: ${humanScore}, Computer: ${computerScore}`
+      );
+    }
   }
+  
+  for (let round = 1; round <= 5; round++) {
+    console.log(`=== Round ${round} ===`);
+    playRound(getHumanChoice(), getComputerChoice());}
+    
 
-  const humanWins =
-    (human === "rock" && computer === "scissors") ||
-    (human === "paper" && computer === "rock") ||
-    (human === "scissors" && computer === "paper");
 
-  if (humanWins) {
-    humanScore += 1;
-    console.log(`You win! ${capitalize(human)} beats ${capitalize(computer)}.`);
+  console.log("=== Final Result ===");
+  if (humanScore > computerScore) {
+    console.log(`You win the game! (${humanScore} - ${computerScore})`);
+  } else if (computerScore > humanScore) {
+    console.log(`Computer wins the game! (${computerScore} - ${humanScore})`);
   } else {
-    computerScore += 1;
-    console.log(`You lose! ${capitalize(computer)} beats ${capitalize(human)}.`);
+    console.log(`It's a tie game! (${humanScore} - ${computerScore})`);
   }
 }
 
-const humanSelection = getHumanChoice();
-const computerSelection = getComputerChoice();
-playRound(humanSelection, computerSelection);
-console.log(`Score — You: ${humanScore}, Computer: ${computerScore}`);
+playGame();
